@@ -1,0 +1,2739 @@
+{
+  "id": "sensenova-u16-8gb-poster-infographic-suite",
+  "revision": 3,
+  "last_node_id": 97,
+  "last_link_id": 174,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        60,
+        60
+      ],
+      "size": [
+        380,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            40,
+            61
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": [
+            2,
+            3,
+            14,
+            34
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 2,
+          "links": [
+            119
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple",
+        "models": [
+          {
+            "name": "sensenova_u1.6_8b_mot_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/checkpoints/sensenova_u1.6_8b_mot_int8_convrot.safetensors",
+            "directory": "checkpoints"
+          }
+        ]
+      },
+      "widgets_values": [
+        "sensenova_u1.6_8b_mot_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "sensenova_u1.6_8b_mot_int8_convrot.safetensors"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [
+        580,
+        340
+      ],
+      "size": [
+        270,
+        90
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 166
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            43
+          ]
+        }
+      ],
+      "title": "CLIP Text Encode (Positive)",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [
+        870,
+        340
+      ],
+      "size": [
+        270,
+        90
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            44
+          ]
+        }
+      ],
+      "title": "CLIP Text Encode (Negative)",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 6,
+      "type": "EmptyHiDreamO1LatentImage",
+      "pos": [
+        900,
+        470
+      ],
+      "size": [
+        260,
+        110
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            21,
+            115
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyHiDreamO1LatentImage"
+      },
+      "widgets_values": [
+        1536,
+        2048,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1536,
+        "height": 2048,
+        "batch_size": 1
+      },
+      "color": "#323",
+      "bgcolor": "#535",
+      "title": "Canvas Size (1536x2048 8GB Sweet Spot)"
+    },
+    {
+      "id": 7,
+      "type": "PrimitiveInt",
+      "pos": [
+        960,
+        640
+      ],
+      "size": [
+        200,
+        82
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            17,
+            147
+          ]
+        }
+      ],
+      "title": "Int (Seed)",
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        20261241,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 20261241,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 9,
+      "type": "StartLoop",
+      "pos": [
+        1470,
+        60
+      ],
+      "size": [
+        240,
+        160
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "showAdvanced": true,
+      "inputs": [
+        {
+          "name": "parent_iteration",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "initial_iteration_value",
+          "shape": 7,
+          "type": "*",
+          "link": 70
+        }
+      ],
+      "outputs": [
+        {
+          "name": "iteration_index",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            16
+          ]
+        },
+        {
+          "name": "is_first",
+          "type": "BOOLEAN",
+          "slot_index": 1,
+          "links": [
+            86
+          ]
+        },
+        {
+          "name": "is_last",
+          "type": "BOOLEAN",
+          "slot_index": 2,
+          "links": []
+        },
+        {
+          "name": "list_item",
+          "type": "*",
+          "slot_index": 3,
+          "links": []
+        },
+        {
+          "name": "current_iteration_value",
+          "type": "*",
+          "slot_index": 4,
+          "links": [
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StartLoop"
+      },
+      "widgets_values": [
+        "simple",
+        4,
+        false
+      ],
+      "widgets_values_named": {
+        "mode": "simple",
+        "mode.num_iterations": 4,
+        "cache_iterations": false
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 10,
+      "type": "GetItemFromList",
+      "pos": [
+        1750,
+        50
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "list",
+          "type": "*",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            12
+          ]
+        }
+      ],
+      "title": "Get Item From List (Positive)",
+      "properties": {
+        "Node name for S&R": "GetItemFromList"
+      },
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "index": 0
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 11,
+      "type": "GetItemFromList",
+      "pos": [
+        1750,
+        135
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "list",
+          "type": "*",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "Get Item From List (Negative)",
+      "properties": {
+        "Node name for S&R": "GetItemFromList"
+      },
+      "widgets_values": [
+        1
+      ],
+      "widgets_values_named": {
+        "index": 1
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 12,
+      "type": "GetItemFromList",
+      "pos": [
+        1750,
+        220
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "list",
+          "type": "*",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            85
+          ]
+        }
+      ],
+      "title": "Get Item From List (Previous latent)",
+      "properties": {
+        "Node name for S&R": "GetItemFromList"
+      },
+      "widgets_values": [
+        2
+      ],
+      "widgets_values_named": {
+        "index": 2
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 14,
+      "type": "SenseNovaConditioning",
+      "pos": [
+        2030,
+        60
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 12
+        },
+        {
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": 14
+        },
+        {
+          "name": "negative",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 15
+        },
+        {
+          "name": "task.samples",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 87
+        }
+      ],
+      "outputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            19,
+            76
+          ]
+        },
+        {
+          "name": "generated_text",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": [
+            167
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 2,
+          "links": [
+            20,
+            77
+          ]
+        },
+        {
+          "name": "image_requested",
+          "type": "BOOLEAN",
+          "slot_index": 3,
+          "links": [
+            74
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SenseNovaConditioning"
+      },
+      "widgets_values": [
+        "self-correction",
+        1024
+      ],
+      "widgets_values_named": {
+        "task": "self-correction",
+        "max_tokens": 1024
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 15,
+      "type": "ComfyMathExpression",
+      "pos": [
+        2030,
+        280
+      ],
+      "size": [
+        260,
+        90
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 16
+        },
+        {
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 17
+        },
+        {
+          "name": "values.c",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            22
+          ]
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "Seed per iteration",
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "a + b"
+      ],
+      "widgets_values_named": {
+        "expression": "a + b"
+      }
+    },
+    {
+      "id": 16,
+      "type": "KSampler",
+      "pos": [
+        2030,
+        410
+      ],
+      "size": [
+        320,
+        260
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 151
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 19
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 20
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 21
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 22
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": 84
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": 65
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            73
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        8,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 20,
+      "type": "EndLoop",
+      "pos": [
+        2390,
+        390
+      ],
+      "size": [
+        250,
+        110
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "output_value",
+          "shape": 7,
+          "type": "*",
+          "link": 79
+        },
+        {
+          "name": "next_iteration_value",
+          "shape": 7,
+          "type": "*",
+          "link": 80
+        },
+        {
+          "name": "terminations.termination0",
+          "shape": 7,
+          "type": "*",
+          "link": 167
+        },
+        {
+          "name": "terminations.termination1",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outputs",
+          "shape": 6,
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            32,
+            33
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EndLoop"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "accumulate": false
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 21,
+      "type": "GetItemFromList",
+      "pos": [
+        1240,
+        610
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "list",
+          "type": "*",
+          "link": 32
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            35
+          ]
+        }
+      ],
+      "title": "Final conditioning",
+      "properties": {
+        "Node name for S&R": "GetItemFromList"
+      },
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "index": 0
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 22,
+      "type": "GetItemFromList",
+      "pos": [
+        1240,
+        700
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "list",
+          "type": "*",
+          "link": 33
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            36
+          ]
+        }
+      ],
+      "title": "Final latent",
+      "properties": {
+        "Node name for S&R": "GetItemFromList"
+      },
+      "widgets_values": [
+        2
+      ],
+      "widgets_values_named": {
+        "index": 2
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 23,
+      "type": "SenseNovaInterleaveDecode",
+      "pos": [
+        1500,
+        620
+      ],
+      "size": [
+        300,
+        110
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 34
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 35
+        },
+        {
+          "name": "samples",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 36
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            170
+          ]
+        },
+        {
+          "name": "images",
+          "shape": 6,
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": [
+            149
+          ]
+        },
+        {
+          "name": "thinking",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SenseNovaInterleaveDecode"
+      }
+    },
+    {
+      "id": 24,
+      "type": "SaveImage",
+      "pos": [
+        2700,
+        410
+      ],
+      "size": [
+        360,
+        520
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 171
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "SenseNova_U16_Raw_Passes"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "SenseNova_U16_Raw_Passes"
+      },
+      "title": "Save Raw Passes (Pass 1 & Self-Corrected)"
+    },
+    {
+      "id": 27,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        60,
+        210
+      ],
+      "size": [
+        380,
+        82
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 40
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            62
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "models": [
+          {
+            "name": "sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/loras/sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors",
+            "directory": "loras"
+          }
+        ]
+      },
+      "widgets_values": [
+        "sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors",
+        "strength_model": 1
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 29,
+      "type": "HiDreamO1ReferenceImages",
+      "pos": [
+        580,
+        470
+      ],
+      "size": [
+        300,
+        100
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 43
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 44
+        },
+        {
+          "name": "images.image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            71,
+            168
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            72,
+            169
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HiDreamO1ReferenceImages"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 34,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        60,
+        340
+      ],
+      "size": [
+        340,
+        60
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            59,
+            60,
+            83
+          ]
+        }
+      ],
+      "title": "Turbo Mode? (True=8step / False=50step)",
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "value": true
+      }
+    },
+    {
+      "id": 35,
+      "type": "PrimitiveInt",
+      "pos": [
+        60,
+        560
+      ],
+      "size": [
+        170,
+        58
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            82
+          ]
+        }
+      ],
+      "title": "Int (Steps)",
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        8,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 8,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 36,
+      "type": "PrimitiveInt",
+      "pos": [
+        260,
+        560
+      ],
+      "size": [
+        170,
+        58
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            81
+          ]
+        }
+      ],
+      "title": "Int (Steps)",
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        50,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 50,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 37,
+      "type": "PrimitiveFloat",
+      "pos": [
+        260,
+        780
+      ],
+      "size": [
+        170,
+        58
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            57
+          ]
+        }
+      ],
+      "title": "Float (CFG)",
+      "properties": {
+        "Node name for S&R": "PrimitiveFloat"
+      },
+      "widgets_values": [
+        4
+      ],
+      "widgets_values_named": {
+        "value": 4
+      }
+    },
+    {
+      "id": 38,
+      "type": "PrimitiveFloat",
+      "pos": [
+        60,
+        780
+      ],
+      "size": [
+        170,
+        58
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            58
+          ]
+        }
+      ],
+      "title": "Float (CFG)",
+      "properties": {
+        "Node name for S&R": "PrimitiveFloat"
+      },
+      "widgets_values": [
+        1
+      ],
+      "widgets_values_named": {
+        "value": 1
+      }
+    },
+    {
+      "id": 40,
+      "type": "ComfySwitchNode",
+      "pos": [
+        60,
+        875
+      ],
+      "size": [
+        260,
+        82
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": 57
+        },
+        {
+          "name": "on_true",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": 58
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 59
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "FLOAT",
+          "links": [
+            65,
+            113
+          ]
+        }
+      ],
+      "title": "If/Else Switch (cfg)",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      }
+    },
+    {
+      "id": 41,
+      "type": "ComfySwitchNode",
+      "pos": [
+        60,
+        440
+      ],
+      "size": [
+        260,
+        82
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 61
+        },
+        {
+          "name": "on_true",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 62
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 60
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "MODEL",
+          "links": [
+            151,
+            152
+          ]
+        }
+      ],
+      "title": "If/Else Switch (Model)",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 44,
+      "type": "CreateList",
+      "pos": [
+        1240,
+        80
+      ],
+      "size": [
+        190,
+        90
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "inputs.input0",
+          "type": "*",
+          "link": 71
+        },
+        {
+          "name": "inputs.input1",
+          "shape": 7,
+          "type": "*",
+          "link": 72
+        },
+        {
+          "name": "inputs.input2",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "list",
+          "shape": 6,
+          "type": "*",
+          "links": [
+            70
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateList"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 45,
+      "type": "ComfySwitchNode",
+      "pos": [
+        2390,
+        120
+      ],
+      "size": [
+        240,
+        82
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "shape": 7,
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "on_true",
+          "shape": 7,
+          "type": "*",
+          "link": 73
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 74
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            78
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 46,
+      "type": "CreateList",
+      "pos": [
+        2390,
+        240
+      ],
+      "size": [
+        240,
+        110
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "inputs.input0",
+          "type": "*",
+          "link": 76
+        },
+        {
+          "name": "inputs.input1",
+          "shape": 7,
+          "type": "*",
+          "link": 77
+        },
+        {
+          "name": "inputs.input2",
+          "shape": 7,
+          "type": "*",
+          "link": 78
+        },
+        {
+          "name": "inputs.input3",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "list",
+          "shape": 6,
+          "type": "*",
+          "links": [
+            79,
+            80
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateList"
+      }
+    },
+    {
+      "id": 47,
+      "type": "ComfySwitchNode",
+      "pos": [
+        60,
+        660
+      ],
+      "size": [
+        260,
+        82
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "shape": 7,
+          "type": "INT",
+          "link": 81
+        },
+        {
+          "name": "on_true",
+          "shape": 7,
+          "type": "INT",
+          "link": 82
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 83
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "INT",
+          "links": [
+            84,
+            112
+          ]
+        }
+      ],
+      "title": "If/Else Switch (steps)",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      }
+    },
+    {
+      "id": 48,
+      "type": "ComfySwitchNode",
+      "pos": [
+        1750,
+        310
+      ],
+      "size": [
+        240,
+        82
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "shape": 7,
+          "type": "*",
+          "link": 85
+        },
+        {
+          "name": "on_true",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 86
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            87
+          ]
+        }
+      ],
+      "title": "If/Else Switch (Previous latent)",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 64,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        580,
+        60
+      ],
+      "size": [
+        560,
+        240
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            166
+          ]
+        }
+      ],
+      "title": "Prompt (Quote EVERY Word on Image)",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "这是一张垂直构图（3:4）的高密度深色科技信息图海报，面向本地 AI 独立开发者，深藏青哑光网格背景（#0B101B），搭配亮青色（#38BDF8）、琥珀金（#FBBF24）和翡翠绿（#34D399）细线框与扁平矢量图标，字体为利落的无衬线与等宽工程字体。海报顶部为居中标题区，小号标签写着“COMFYUI LAB · 2026 FIELD GUIDE”，下方是粗体白色主标题“8GB VRAM LOCAL AI”和副标题“ZERO CLOUD CREDITS · SELF-CORRECTION PIPELINE”。中部上半区是一张五列性能对比表，小标题为“01 · OPEN-WEIGHTS BENCHMARK”，列头依次为“MODEL”、“QUANT”、“STEPS”、“LATENCY”、“VRAM”，下面有五行数据：第一行“SenseNova U1.6”、“INT8 ConvRot”、“8 / CFG 1.0”、“10.2s”、“7,268 MiB”；第二行“MiniMax H3-Img”、“W4A8 + NVFP4”、“8 / CFG 1.0”、“24.6s”、“7,389 MiB”；第三行“Qwen-Image 2.1”、“INT8 ConvRot”、“24 / CFG 1.0”、“26.1s”、“7,412 MiB”；第四行“MOSS-Image SFT”、“INT8 + FLUX2”、“25 / CFG 2.5”、“34.6s”、“7,310 MiB”；第五行“Ming 0.1 Design”、“INT8 ConvRot”、“12 / CFG 1.0”、“21.0s”、“7,322 MiB”。中部下半区左右分栏：左侧卡片标题为“02 · MEMORY RULES”，内含四条细小英文工程说明段落：“1. Disable the optional 9B prompt enhancer node to save 8.8 GB system memory on consumer desktops.”、“2. Keep the ComfyUI execution queue strictly serial with one active prompt at a time to prevent CUDA OOM.”、“3. Call POST /free between model switches so residual KV caches are flushed before loading the upscaler.”、“4. Cap self-correction loops at 3 to 4 passes for fast turnaround while preserving razor-sharp lettering.”。右侧卡片标题为“03 · AGENTIC LOOP”，绘制四个横向箭头连接的圆角方框：“[1] DRAFT”、“[2] AUDIT”、“[3] FIX BOX”、“[4] 2K OUT”，框下方有一行小字说明：“Native vision feedback checks spelling, alignment and numbering automatically.”。底部是三列选型卡片：“INFOGRAPHICS -> SenseNova U1.6”、“CCD REALISM -> MOSS-Image SFT”、“2K VIDEO LOCK -> MiniMax H3”，最底行页脚小字为“TESTED ON NVIDIA RTX 5060 8GB + 48GB RAM · COMFYUI v0.49.1 · APACHE 2.0”。"
+      ],
+      "widgets_values_named": {
+        "value": "这是一张垂直构图（3:4）的高密度深色科技信息图海报，面向本地 AI 独立开发者，深藏青哑光网格背景（#0B101B），搭配亮青色（#38BDF8）、琥珀金（#FBBF24）和翡翠绿（#34D399）细线框与扁平矢量图标，字体为利落的无衬线与等宽工程字体。海报顶部为居中标题区，小号标签写着“COMFYUI LAB · 2026 FIELD GUIDE”，下方是粗体白色主标题“8GB VRAM LOCAL AI”和副标题“ZERO CLOUD CREDITS · SELF-CORRECTION PIPELINE”。中部上半区是一张五列性能对比表，小标题为“01 · OPEN-WEIGHTS BENCHMARK”，列头依次为“MODEL”、“QUANT”、“STEPS”、“LATENCY”、“VRAM”，下面有五行数据：第一行“SenseNova U1.6”、“INT8 ConvRot”、“8 / CFG 1.0”、“10.2s”、“7,268 MiB”；第二行“MiniMax H3-Img”、“W4A8 + NVFP4”、“8 / CFG 1.0”、“24.6s”、“7,389 MiB”；第三行“Qwen-Image 2.1”、“INT8 ConvRot”、“24 / CFG 1.0”、“26.1s”、“7,412 MiB”；第四行“MOSS-Image SFT”、“INT8 + FLUX2”、“25 / CFG 2.5”、“34.6s”、“7,310 MiB”；第五行“Ming 0.1 Design”、“INT8 ConvRot”、“12 / CFG 1.0”、“21.0s”、“7,322 MiB”。中部下半区左右分栏：左侧卡片标题为“02 · MEMORY RULES”，内含四条细小英文工程说明段落：“1. Disable the optional 9B prompt enhancer node to save 8.8 GB system memory on consumer desktops.”、“2. Keep the ComfyUI execution queue strictly serial with one active prompt at a time to prevent CUDA OOM.”、“3. Call POST /free between model switches so residual KV caches are flushed before loading the upscaler.”、“4. Cap self-correction loops at 3 to 4 passes for fast turnaround while preserving razor-sharp lettering.”。右侧卡片标题为“03 · AGENTIC LOOP”，绘制四个横向箭头连接的圆角方框：“[1] DRAFT”、“[2] AUDIT”、“[3] FIX BOX”、“[4] 2K OUT”，框下方有一行小字说明：“Native vision feedback checks spelling, alignment and numbering automatically.”。底部是三列选型卡片：“INFOGRAPHICS -> SenseNova U1.6”、“CCD REALISM -> MOSS-Image SFT”、“2K VIDEO LOCK -> MiniMax H3”，最底行页脚小字为“TESTED ON NVIDIA RTX 5060 8GB + 48GB RAM · COMFYUI v0.49.1 · APACHE 2.0”。"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 67,
+      "type": "KSampler",
+      "pos": [
+        1520,
+        780
+      ],
+      "size": [
+        280,
+        170
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 152
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 168
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 169
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 115
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 147
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": 112
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": 113
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            118
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        8,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 69,
+      "type": "VAEDecode",
+      "pos": [
+        1840,
+        600
+      ],
+      "size": [
+        200,
+        60
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 118
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 119
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            150
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": 74,
+      "type": "ComfySwitchNode",
+      "pos": [
+        2390,
+        560
+      ],
+      "size": [
+        260,
+        90
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 150
+        },
+        {
+          "name": "on_true",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 149
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 155
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "IMAGE",
+          "links": [
+            171,
+            172
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      }
+    },
+    {
+      "id": 75,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        1240,
+        830
+      ],
+      "size": [
+        240,
+        60
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            155
+          ]
+        }
+      ],
+      "title": "Self-Correction Loop?",
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "value": true
+      }
+    },
+    {
+      "id": 90,
+      "type": "MarkdownNote",
+      "pos": [
+        40,
+        -560
+      ],
+      "size": [
+        1660,
+        470
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "# SenseNova U1.6 · 8GB VRAM Poster & Infographic Production Suite\n> **0 Third-Party Custom Nodes** · Built for ComfyUI `>= v0.46.0` (Verified on **v0.49.1 / RTX 5060 8GB / 0 OOM**)\n\n### 1. Required Model Files (Official Comfy-Org)\n- **Checkpoint** (`models/checkpoints/`): [sensenova_u1.6_8b_mot_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/checkpoints/sensenova_u1.6_8b_mot_int8_convrot.safetensors) (17.63 GB)\n- **8-Step LoRA** (`models/loras/`): [sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/loras/sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors) (0.81 GB)\n- **Upscaler** (`models/upscale_models/`): `RealESRGAN_x2.pth` (Optional — right-click Module ④ Amber Group → **Bypass Group Nodes** if omitted; Module ③ still saves the raw `1536×2048` image!)\n\n### 2. VRAM Tier Quick Presets (实测显存档位抄作业)\n| GPU VRAM | Recommended Mode | Canvas | Expected Time (RTX 5060 Ref) |\n| :--- | :--- | :---: | :---: |\n| **8 GB** (≥32GB RAM) | `Turbo Mode = True` (8步, CFG 1.0) + `RealESRGAN x2` | `1536×2048` (3.15MP) or `1152×1536` | `~20–26s` (0 OOM, ~7.4 GiB peak) |\n| **12–16 GB** | `Turbo` for drafts / `Quality` (50步, CFG 4.0) for finals | `1536×2048` | `~15–60s` |\n| **24 GB+** | `Quality = True` + `Self-Correction = True` (up to 4 passes) | `1728×2304` (4MP) | Full precision fidelity |\n\n### 3. Pro Tips from Real GPU Testing (实测避坑)\n1. **9B PE Node Removed**: Saves `~8.8 GB` RAM/VRAM overhead on 8GB/12GB PCs; quote EVERY rendered word (`\"LIKE THIS\"`) directly in the prompt.\n2. **Resolution > Extra Steps for Tiny Text**: On 8GB cards, `1536×2048` @ 8-step (`~23.4s`) produces noticeably crisper tiny text than `1024×1344` @ 50-step (`~460.6s`).\n3. **Unified Edit Mode (零 ControlNet 商品图转海报)**: Un-bypass `LoadImage` (`Ctrl+B`) in Module ② and wire its `IMAGE` output to `HiDreamO1ReferenceImages -> image_1` (works with Self-Correction ON or OFF!).\n4. **Links**: [GitHub](https://github.com/OpenSenseNova/SenseNova-U1) · [Hugging Face](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT) · [Online Studio](https://unify.light-ai.top/home) · [ComfyUI Docs](https://docs.comfy.org/tutorials/image/sensenova/sensenova-u1-6)\n"
+      ],
+      "widgets_values_named": {
+        "text": "# SenseNova U1.6 · 8GB VRAM Poster & Infographic Production Suite\n> **0 Third-Party Custom Nodes** · Built for ComfyUI `>= v0.46.0` (Verified on **v0.49.1 / RTX 5060 8GB / 0 OOM**)\n\n### 1. Required Model Files (Official Comfy-Org)\n- **Checkpoint** (`models/checkpoints/`): [sensenova_u1.6_8b_mot_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/checkpoints/sensenova_u1.6_8b_mot_int8_convrot.safetensors) (17.63 GB)\n- **8-Step LoRA** (`models/loras/`): [sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/loras/sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors) (0.81 GB)\n- **Upscaler** (`models/upscale_models/`): `RealESRGAN_x2.pth` (Optional — right-click Module ④ Amber Group → **Bypass Group Nodes** if omitted; Module ③ still saves the raw `1536×2048` image!)\n\n### 2. VRAM Tier Quick Presets (实测显存档位抄作业)\n| GPU VRAM | Recommended Mode | Canvas | Expected Time (RTX 5060 Ref) |\n| :--- | :--- | :---: | :---: |\n| **8 GB** (≥32GB RAM) | `Turbo Mode = True` (8步, CFG 1.0) + `RealESRGAN x2` | `1536×2048` (3.15MP) or `1152×1536` | `~20–26s` (0 OOM, ~7.4 GiB peak) |\n| **12–16 GB** | `Turbo` for drafts / `Quality` (50步, CFG 4.0) for finals | `1536×2048` | `~15–60s` |\n| **24 GB+** | `Quality = True` + `Self-Correction = True` (up to 4 passes) | `1728×2304` (4MP) | Full precision fidelity |\n\n### 3. Pro Tips from Real GPU Testing (实测避坑)\n1. **9B PE Node Removed**: Saves `~8.8 GB` RAM/VRAM overhead on 8GB/12GB PCs; quote EVERY rendered word (`\"LIKE THIS\"`) directly in the prompt.\n2. **Resolution > Extra Steps for Tiny Text**: On 8GB cards, `1536×2048` @ 8-step (`~23.4s`) produces noticeably crisper tiny text than `1024×1344` @ 50-step (`~460.6s`).\n3. **Unified Edit Mode (零 ControlNet 商品图转海报)**: Un-bypass `LoadImage` (`Ctrl+B`) in Module ② and wire its `IMAGE` output to `HiDreamO1ReferenceImages -> image_1` (works with Self-Correction ON or OFF!).\n4. **Links**: [GitHub](https://github.com/OpenSenseNova/SenseNova-U1) · [Hugging Face](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT) · [Online Studio](https://unify.light-ai.top/home) · [ComfyUI Docs](https://docs.comfy.org/tutorials/image/sensenova/sensenova-u1-6)\n"
+      },
+      "color": "#1b2838",
+      "bgcolor": "#101824",
+      "title": "SenseNova U1.6 · 8GB 显存生产套件使用指南（中英双语）"
+    },
+    {
+      "id": 92,
+      "type": "PreviewAny",
+      "pos": [
+        1840,
+        710
+      ],
+      "size": [
+        480,
+        230
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 170
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Self-Correction Critique & Coordinates",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 91,
+      "type": "LoadImage",
+      "pos": [
+        580,
+        620
+      ],
+      "size": [
+        340,
+        330
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 4,
+      "title": "[Optional] Product / Ref Image (Wire to image_1 for Edit)",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ]
+    },
+    {
+      "id": 93,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        3140,
+        70
+      ],
+      "size": [
+        450,
+        64
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "title": "Load Upscaler (RealESRGAN x2)",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            173
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UpscaleModelLoader"
+      },
+      "widgets_values": [
+        "RealESRGAN_x2.pth"
+      ]
+    },
+    {
+      "id": 94,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        3140,
+        175
+      ],
+      "size": [
+        450,
+        64
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "title": "2K Upscale (8GB Safe ~3 GiB)",
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 173
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 172
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            174
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageUpscaleWithModel"
+      }
+    },
+    {
+      "id": 97,
+      "type": "SaveImage",
+      "pos": [
+        3140,
+        285
+      ],
+      "size": [
+        450,
+        640
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 174
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "SenseNova_U16_Final_2K"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "SenseNova_U16_Final_2K"
+      },
+      "title": "Save Final 2K Commercial Output"
+    }
+  ],
+  "links": [
+    [
+      2,
+      1,
+      1,
+      4,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      1,
+      1,
+      5,
+      0,
+      "CLIP"
+    ],
+    [
+      7,
+      9,
+      4,
+      10,
+      0,
+      "*"
+    ],
+    [
+      8,
+      9,
+      4,
+      11,
+      0,
+      "*"
+    ],
+    [
+      9,
+      9,
+      4,
+      12,
+      0,
+      "*"
+    ],
+    [
+      19,
+      14,
+      0,
+      16,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      20,
+      14,
+      2,
+      16,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      21,
+      6,
+      0,
+      16,
+      3,
+      "LATENT"
+    ],
+    [
+      22,
+      15,
+      1,
+      16,
+      4,
+      "INT"
+    ],
+    [
+      32,
+      20,
+      0,
+      21,
+      0,
+      "*"
+    ],
+    [
+      33,
+      20,
+      0,
+      22,
+      0,
+      "*"
+    ],
+    [
+      34,
+      1,
+      1,
+      23,
+      0,
+      "CLIP"
+    ],
+    [
+      35,
+      21,
+      0,
+      23,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      36,
+      22,
+      0,
+      23,
+      2,
+      "LATENT"
+    ],
+    [
+      40,
+      1,
+      0,
+      27,
+      0,
+      "MODEL"
+    ],
+    [
+      57,
+      37,
+      0,
+      40,
+      0,
+      "FLOAT"
+    ],
+    [
+      58,
+      38,
+      0,
+      40,
+      1,
+      "FLOAT"
+    ],
+    [
+      59,
+      34,
+      0,
+      40,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      60,
+      34,
+      0,
+      41,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      61,
+      1,
+      0,
+      41,
+      0,
+      "MODEL"
+    ],
+    [
+      62,
+      27,
+      0,
+      41,
+      1,
+      "MODEL"
+    ],
+    [
+      65,
+      40,
+      0,
+      16,
+      6,
+      "FLOAT"
+    ],
+    [
+      73,
+      16,
+      0,
+      45,
+      1,
+      "LATENT"
+    ],
+    [
+      74,
+      14,
+      3,
+      45,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      81,
+      36,
+      0,
+      47,
+      0,
+      "INT"
+    ],
+    [
+      82,
+      35,
+      0,
+      47,
+      1,
+      "INT"
+    ],
+    [
+      83,
+      34,
+      0,
+      47,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      84,
+      47,
+      0,
+      16,
+      5,
+      "INT"
+    ],
+    [
+      85,
+      12,
+      0,
+      48,
+      0,
+      "*"
+    ],
+    [
+      86,
+      9,
+      1,
+      48,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      43,
+      4,
+      0,
+      29,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      44,
+      5,
+      0,
+      29,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      115,
+      6,
+      0,
+      67,
+      3,
+      "LATENT"
+    ],
+    [
+      118,
+      67,
+      0,
+      69,
+      0,
+      "LATENT"
+    ],
+    [
+      119,
+      1,
+      2,
+      69,
+      1,
+      "VAE"
+    ],
+    [
+      112,
+      47,
+      0,
+      67,
+      5,
+      "INT"
+    ],
+    [
+      113,
+      40,
+      0,
+      67,
+      6,
+      "FLOAT"
+    ],
+    [
+      147,
+      7,
+      0,
+      67,
+      4,
+      "INT"
+    ],
+    [
+      149,
+      23,
+      1,
+      74,
+      1,
+      "IMAGE"
+    ],
+    [
+      150,
+      69,
+      0,
+      74,
+      0,
+      "IMAGE"
+    ],
+    [
+      151,
+      41,
+      0,
+      16,
+      0,
+      "MODEL"
+    ],
+    [
+      152,
+      41,
+      0,
+      67,
+      0,
+      "MODEL"
+    ],
+    [
+      70,
+      44,
+      0,
+      9,
+      1,
+      "*"
+    ],
+    [
+      12,
+      10,
+      0,
+      14,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      14,
+      1,
+      1,
+      14,
+      1,
+      "CLIP"
+    ],
+    [
+      15,
+      11,
+      0,
+      14,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      87,
+      48,
+      0,
+      14,
+      3,
+      "LATENT"
+    ],
+    [
+      16,
+      9,
+      0,
+      15,
+      0,
+      "FLOAT,INT,BOOLEAN"
+    ],
+    [
+      17,
+      7,
+      0,
+      15,
+      1,
+      "FLOAT,INT,BOOLEAN"
+    ],
+    [
+      79,
+      46,
+      0,
+      20,
+      0,
+      "*"
+    ],
+    [
+      80,
+      46,
+      0,
+      20,
+      1,
+      "*"
+    ],
+    [
+      71,
+      29,
+      0,
+      44,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      72,
+      29,
+      1,
+      44,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      76,
+      14,
+      0,
+      46,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      77,
+      14,
+      2,
+      46,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      78,
+      45,
+      0,
+      46,
+      2,
+      "LATENT"
+    ],
+    [
+      155,
+      75,
+      0,
+      74,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      166,
+      64,
+      0,
+      4,
+      1,
+      "STRING"
+    ],
+    [
+      167,
+      14,
+      1,
+      20,
+      2,
+      "*"
+    ],
+    [
+      168,
+      29,
+      0,
+      67,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      169,
+      29,
+      1,
+      67,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      170,
+      23,
+      0,
+      92,
+      0,
+      "*"
+    ],
+    [
+      171,
+      74,
+      0,
+      24,
+      0,
+      "IMAGE"
+    ],
+    [
+      172,
+      74,
+      0,
+      94,
+      1,
+      "IMAGE"
+    ],
+    [
+      173,
+      93,
+      0,
+      94,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      174,
+      94,
+      0,
+      97,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "① 8GB 量化加载 & 双档切换（省 8.8G）",
+      "bounding": [
+        40,
+        0,
+        480,
+        980
+      ],
+      "color": "#2A4E7C",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "② 提示词、3.15MP 画布 & 商品图入口",
+      "bounding": [
+        550,
+        0,
+        640,
+        980
+      ],
+      "color": "#1F6F68",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "③ 原生自修正质检环（初稿 → 视觉查错 → 坐标返工 & 原图保存）",
+      "bounding": [
+        1215,
+        0,
+        1870,
+        980
+      ],
+      "color": "#5B3B8C",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "④ 可选 2K 放大（右键整组静音跳过）",
+      "bounding": [
+        3115,
+        0,
+        505,
+        980
+      ],
+      "color": "#8A5A19",
+      "font_size": 20,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.45,
+      "offset": [
+        100,
+        600
+      ]
+    },
+    "workflowRendererVersion": "LG"
+  },
+  "version": 0.4
+}

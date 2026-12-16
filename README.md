@@ -5,6 +5,7 @@
 - Qwen-image2.1  生图
 - Minimax-h3 生视频
 - minimax-h3&h3-image 写意武侠资料
+- SenseNova U1.6 电商海报工作流
 
 ## 许可
 
